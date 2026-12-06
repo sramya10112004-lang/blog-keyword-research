@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keyword research: AI tools for Indian students and freelancers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#1b2340;--muted:#5b6482;--line:#d9dfec;--accent:#e8a317;--accent-ink:#4a3200;--teal:#0f7c7c;--chip:#e6ebf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121830;--surface:#1b2342;--ink:#eaeefc;--muted:#a3adcf;--line:#2c3760;--accent:#f0b43a;--accent-ink:#2b1d00;--teal:#4cc5c5;--chip:#26305a}}
+:root[data-theme="dark"]{--bg:#121830;--surface:#1b2342;--ink:#eaeefc;--muted:#a3adcf;--line:#2c3760;--accent:#f0b43a;--accent-ink:#2b1d00;--teal:#4cc5c5;--chip:#26305a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+h1,h2{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem);max-width:18ch}
+h2{font-size:1.5rem;margin:44px 0 6px}
+.lede{color:var(--muted);max-width:62ch;margin:14px 0 0}
+.note{background:var(--chip);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;font-size:.9rem;margin:20px 0 0;max-width:70ch}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:26px 0 0}
+.stats b{display:block;font:700 1.9rem "Bricolage Grotesque",serif;color:var(--teal)}
+.stats span{font-size:.85rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+button.chip{font:500 .88rem "Instrument Sans",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:99px;cursor:pointer}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--muted);font-size:.82rem;background:var(--bg)}
+th button{all:unset;cursor:pointer;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.kw{font-weight:500;max-width:30ch}
+tr.done td.kw{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8rem;background:var(--chip)}
+.bar{display:flex;align-items:center;gap:8px;min-width:110px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+.bar em{font-style:normal;font-weight:600;min-width:2ch}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.week small{color:var(--muted)}
+.week p{margin:6px 0 8px;font-weight:600}
+.how{max-width:66ch}
+.how li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Keyword plan: AI tools for Indian students and freelancers</h1>
+<p class="lede">You didn’t have a niche, so I picked one: practical AI tools, prompts and how-tos for students, job seekers and freelancers in India. Demand is growing, search intent is clear, and many long-tail questions still have thin answers.</p>
+<p class="note">Volume and difficulty are 1–5 estimates from my judgment of the niche, not live data. Check your top picks in Google Keyword Planner or Search Console before writing.</p>
+
+<div class="stats" id="stats"></div>
+
+<h2>Keyword list</h2>
+<p class="lede" style="margin-top:4px">Priority score (0–100) rewards high demand, low competition and buying or tool-seeking intent. Tick a keyword once its post is published.</p>
+<div class="filters" id="fc" role="group" aria-label="Filter by topic cluster"></div>
+<div class="filters" id="fi" role="group" aria-label="Filter by search intent"></div>
+<div class="wrap"><table>
+<thead><tr><th>Done</th><th><button data-s="kw">Keyword</button></th><th><button data-s="cluster">Cluster</button></th><th><button data-s="intent">Intent</button></th><th><button data-s="vol">Demand</button></th><th><button data-s="diff">Competition</button></th><th><button data-s="score">Priority</button></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+
+<h2>8-week content calendar</h2>
+<p class="lede" style="margin-top:4px">One post a week, built from your highest-priority keywords that aren’t published yet.</p>
+<div class="cal" id="cal"></div>
+
+<h2>How to use this</h2>
+<ol class="how">
+<li>Write the post for the top keyword first. Use it in the title, the first paragraph and one subheading.</li>
+<li>Add 2–3 related keywords from the same cluster as subheadings, so one post can rank for several searches.</li>
+<li>Match the intent: “how to” keywords need steps, “best” keywords need a comparison, “free” keywords need a direct link to the tool.</li>
+<li>Link posts in the same cluster to each other. After a month, check Search Console and double down on what gets impressions.</li>
+</ol>
+</main>
+<script>
+var D=[
+["best ai tools for students free","Study","Commercial",4,4],
+["how to use chatgpt for studying","Study","Informational",4,3],
+["ai note taking app for students","Study","Commercial",3,3],
+["free ai essay outline generator","Study","Transactional",3,3],
+["ai tools for exam preparation india","Study","Informational",2,2],
+["ai for upsc preparation","Study","Informational",3,2],
+["ai flashcard maker free","Study","Transactional",3,3],
+["how to summarize pdf with ai","Study","Informational",4,3],
+["ai tools for neet jee doubt solving","Study","Informational",2,2],
+["ai tools for freelancers","Freelance","Commercial",3,4],
+["how to write upwork proposal with ai","Freelance","Informational",3,2],
+["ai invoice generator free india","Freelance","Transactional",2,2],
+["best ai tools for content writers","Freelance","Commercial",3,4],
+["ai tools for freelance graphic designers","Freelance","Commercial",2,3],
+["how to find freelance clients using ai","Freelance","Informational",3,3],
+["chatgpt prompts for cold emails","Freelance","Informational",3,3],
+["freelancing for beginners in india","Freelance","Informational",4,4],
+["free chatgpt alternatives","Alternatives","Commercial",4,5],
+["chatgpt vs gemini for students","Alternatives","Commercial",3,3],
+["perplexity vs chatgpt for research","Alternatives","Commercial",3,3],
+["best free ai image generator no signup","Alternatives","Transactional",4,5],
+["ai tools in tamil","Alternatives","Informational",2,1],
+["chatgpt prompts for students","Careers","Informational",4,3],
+["chatgpt prompts for resume writing","Careers","Informational",4,4],
+["ai resume builder free india","Careers","Transactional",3,4],
+["how to write cover letter with ai","Careers","Informational",3,3],
+["ai prompts for linkedin posts","Careers","Informational",3,3],
+["ai interview practice tool free","Careers","Transactional",2,2],
+["ai tools for campus placement preparation","Careers","Informational",2,1]
+];
+var B={Informational:0,Commercial:8,Transactional:12};
+var K=D.map(function(r,i){var s=Math.round((r[3]*12+(6-r[4])*10+B[r[2]])/1.22);return{id:i,kw:r[0],cluster:r[1],intent:r[2],vol:r[3],diff:r[4],score:s}});
+var done={},fc="All",fi="All",sk="score",asc=false;
+try{done=JSON.parse(localStorage.getItem("kwdone")||"{}")}catch(e){done={}}
+function save(){try{localStorage.setItem("kwdone",JSON.stringify(done))}catch(e){}}
+function dots(n){return "●".repeat(n)+"○".repeat(5-n)}
+function chips(el,list,cur,cb){el.innerHTML="";list.forEach(function(v){var b=document.createElement("button");b.className="chip";b.textContent=v;b.setAttribute("aria-pressed",v===cur);b.onclick=function(){cb(v)};el.appendChild(b)})}
+function uniq(k){return ["All"].concat(K.map(function(x){return x[k]}).filter(function(v,i,a){return a.indexOf(v)===i}))}
+function render(){
+ chips(document.getElementById("fc"),uniq("cluster"),fc,function(v){fc=v;render()});
+ chips(document.getElementById("fi"),uniq("intent"),fi,function(v){fi=v;render()});
+ var L=K.filter(function(x){return(fc==="All"||x.cluster===fc)&&(fi==="All"||x.intent===fi)});
+ L.sort(function(a,b){var p=a[sk],q=b[sk];var c=typeof p==="string"?p.localeCompare(q):p-q;return asc?c:-c});
+ document.getElementById("rows").innerHTML=L.map(function(x){return '<tr class="'+(done[x.id]?"done":"")+'"><td><input type="checkbox" data-id="'+x.id+'" aria-label="Mark published: '+x.kw+'" '+(done[x.id]?"checked":"")+'></td><td class="kw">'+x.kw+'</td><td><span class="tag">'+x.cluster+'</span></td><td>'+x.intent+'</td><td aria-label="'+x.vol+' of 5">'+dots(x.vol)+'</td><td aria-label="'+x.diff+' of 5">'+dots(x.diff)+'</td><td><div class="bar"><i style="width:'+x.score*0.7+'px"></i><em>'+x.score+'</em></div></td></tr>'}).join("");
+ var p=K.filter(function(x){return!done[x.id]}).sort(function(a,b){return b.score-a.score});
+ var d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));
+ document.getElementById("cal").innerHTML=p.slice(0,8).map(function(x,i){var t=new Date(d.getTime());t.setDate(t.getDate()+i*7);return '<div class="week"><small>Week '+(i+1)+', '+t.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</small><p>'+x.kw+'</p><span class="tag">'+x.intent+'</span></div>'}).join("")||"<p>All keywords published. Time to research a new batch.</p>";
+ var top=K.slice().sort(function(a,b){return b.score-a.score})[0];
+ document.getElementById("stats").innerHTML='<div><b>'+K.length+'</b><span>keywords</span></div><div><b>'+(uniq("cluster").length-1)+'</b><span>topic clusters</span></div><div><b>'+Object.keys(done).filter(function(k){return done[k]}).length+'</b><span>published</span></div><div><b>'+top.score+'</b><span>top score: '+top.kw+'</span></div>';
+}
+document.getElementById("rows").addEventListener("change",function(e){var id=e.target.getAttribute("data-id");if(id!==null){done[id]=e.target.checked;save();render()}});
+document.querySelectorAll("th button").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-s");if(sk===k)asc=!asc;else{sk=k;asc=(k==="kw"||k==="diff"||k==="cluster"||k==="intent")}render()}});
+render();
+</script>
+</body>
+</html>
